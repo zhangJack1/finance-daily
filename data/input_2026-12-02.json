@@ -39,6 +39,8 @@
     {
       "name": "A股",
       "category": "股市",
+      "lamp": "green",
+      "lamp_text": "走强",
       "data_rows": [
         {
           "metric": "指数收盘（12/2）",
@@ -97,6 +99,8 @@
     {
       "name": "人民币",
       "category": "汇率",
+      "lamp": "yellow",
+      "lamp_text": "偏弱",
       "data_rows": [
         {
           "metric": "中间价（12/2）",
@@ -155,6 +159,8 @@
     {
       "name": "LPR与政策利率",
       "category": "利率",
+      "lamp": "yellow",
+      "lamp_text": "持平",
       "data_rows": [
         {
           "metric": "LPR（11/20报价）",
@@ -212,6 +218,8 @@
     {
       "name": "中国国债",
       "category": "债市",
+      "lamp": "green",
+      "lamp_text": "收益率下行",
       "data_rows": [
         {
           "metric": "关键期限收益率（12/2）",
@@ -269,6 +277,8 @@
     {
       "name": "资金面",
       "category": "资金面",
+      "lamp": "yellow",
+      "lamp_text": "震荡/中性",
       "data_rows": [
         {
           "metric": "Shibor（12/2）",
@@ -321,6 +331,8 @@
     {
       "name": "黄金",
       "category": "大宗",
+      "lamp": "yellow",
+      "lamp_text": "承压走弱",
       "data_rows": [
         {
           "metric": "国际金价（12/2 18:00前）",
@@ -373,6 +385,8 @@
     {
       "name": "原油",
       "category": "大宗",
+      "lamp": "red",
+      "lamp_text": "地缘大涨",
       "data_rows": [
         {
           "metric": "结算价（12/1）",
@@ -425,6 +439,8 @@
     {
       "name": "铜",
       "category": "大宗",
+      "lamp": "yellow",
+      "lamp_text": "内强外弱",
       "data_rows": [
         {
           "metric": "国内现货（12/2）",
@@ -477,6 +493,8 @@
     {
       "name": "美联储",
       "category": "海外",
+      "lamp": "yellow",
+      "lamp_text": "定价回落",
       "data_rows": [
         {
           "metric": "CME 加息概率（12/2）",
@@ -534,6 +552,8 @@
     {
       "name": "美元指数与美债",
       "category": "海外",
+      "lamp": "red",
+      "lamp_text": "美元走强",
       "data_rows": [
         {
           "metric": "美债收益率（12/1收盘）",
@@ -592,6 +612,8 @@
     {
       "name": "宏观数据",
       "category": "宏观",
+      "lamp": "yellow",
+      "lamp_text": "震荡/中性",
       "data_rows": [
         {
           "metric": "中国11月PMI（11/30公布）",
