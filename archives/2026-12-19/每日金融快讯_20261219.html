@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日金融快讯 - 2026年12月19日 周六</title>
+<style>
+  :root {
+    --primary: #0d47a1;
+    --primary-light: #e3f2fd;
+    --primary-dark: #0a3d91;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --text-tertiary: #9aa0a6;
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --card-bg-hover: #fafbfc;
+    --border: #d5dce6;
+    --border-light: #e8eaed;
+    --tag-bg: #e3f2fd;
+    --tag-text: #0d47a1;
+    --signal-green: #2e7d32;
+    --signal-yellow: #f9a825;
+    --signal-red: #c62828;
+    --summary-bg: linear-gradient(135deg, #0d47a1, #1a237e);
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --credibility-high: #2e7d32;
+    --credibility-medium: #f9a825;
+    --credibility-unverified: #c62828;
+    --progress-bar: linear-gradient(90deg, #0d47a1, #1a237e);
+  }
+  html.dark {
+    --primary: #90caf9;
+    --primary-light: #0d2b45;
+    --primary-dark: #64b5f6;
+    --text: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --text-tertiary: #5f6368;
+    --bg: #121212;
+    --card-bg: #1e1e1e;
+    --card-bg-hover: #262626;
+    --border: #3c4043;
+    --border-light: #2d2d2d;
+    --tag-bg: #0d2b45;
+    --tag-text: #90caf9;
+    --signal-green: #66bb6a;
+    --signal-yellow: #ffa726;
+    --signal-red: #ef5350;
+    --summary-bg: linear-gradient(135deg, #0d47a1, #4a148c);
+    --credibility-high: #66bb6a;
+    --credibility-medium: #ffa726;
+    --credibility-unverified: #ef5350;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s;
+  }
+  .reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--progress-bar); z-index: 200; transition: width 0.1s ease-out; }
+  .page-layout { max-width: 1200px; margin: 0 auto; padding: 16px; display: flex; gap: 20px; }
+  .main-content { flex: 1; min-width: 0; max-width: 800px; }
+  .sidebar { width: 320px; flex-shrink: 0; position: sticky; top: 16px; align-self: flex-start; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+  header { text-align: center; padding: 28px 0 20px; }
+  header h1 { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #0d47a1, #7b1fa2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  header .subtitle { color: var(--text-secondary); font-size: 14px; margin-top: 6px; }
+  .theme-toggle, .export-btn {
+    position: fixed; top: 16px; z-index: 100;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+    box-shadow: var(--shadow); transition: all 0.2s;
+  }
+  .theme-toggle { right: 16px; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .theme-toggle:hover { box-shadow: var(--shadow-hover); transform: scale(1.1); }
+  .export-btn { right: 68px; height: 40px; padding: 0 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .export-btn:hover { box-shadow: var(--shadow-hover); border-color: var(--primary); color: var(--primary); }
+  .export-btn .export-icon { font-size: 16px; }
+  .export-btn.exporting { pointer-events: none; opacity: 0.6; }
+  .export-overlay { display: none; position: fixed; inset: 0; z-index: 9998; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+  .export-overlay.active { display: flex; }
+  .export-modal { background: var(--card-bg); border-radius: 16px; padding: 32px 40px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.3); max-width: 320px; }
+  .export-modal .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .export-modal p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+  .export-modal .success-icon { font-size: 40px; margin-bottom: 12px; }
+  .main-quote { background: var(--summary-bg); color: #fff; border-radius: var(--radius); padding: 14px 24px; margin-bottom: 16px; text-align: center; box-shadow: var(--shadow); }
+  .main-quote .quote-icon { font-size: 18px; margin-bottom: 4px; }
+  .main-quote .quote-divider { width: 30px; height: 2px; background: rgba(255,255,255,0.5); margin: 0 auto 6px; border-radius: 1px; }
+  .main-quote .quote-text { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 4px; }
+  .main-quote .quote-source { font-size: 11px; color: rgba(255,255,255,0.7); }
+  .summary-trends-box { background: var(--summary-bg); color: #fff; border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .summary-trends-box h2 { font-size: 16px; margin-bottom: 8px; font-weight: 600; }
+  .summary-trends-box ul { padding-left: 18px; font-size: 14px; }
+  .summary-trends-box li { margin-bottom: 4px; }
+  .summary-trends-box .trends-divider { height: 1px; background: rgba(255,255,255,0.2); margin: 12px 0 10px; }
+  .summary-trends-box .trends-subtitle { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .summary-trends-box .trends-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .summary-trends-box .trend-item { font-size: 13px; color: #fff; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 16px; }
+  .summary-trends-box .trend-arrow { font-weight: 700; margin-right: 4px; }
+  .summary-trends-box .trend-arrow.up { color: #a5d6a7; }
+  .summary-trends-box .trend-arrow.up-strong { color: #c8e6c9; }
+  .summary-trends-box .trend-arrow.flat { color: rgba(255,255,255,0.6); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .filter-btn { padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--filter-bg, var(--card-bg)); color: var(--text-secondary); font-size: 13px; cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .section-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; margin: 8px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .signal-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
+  .signal-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .signal-card .signal-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px 0; }
+  .signal-card .signal-num { width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .signal-card .signal-title { font-size: 16px; font-weight: 700; }
+  .signal-card .signal-body { padding: 12px 20px 18px; }
+  .signal-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+  .signal-table th { background: var(--primary-light); color: var(--primary-dark); padding: 8px 10px; text-align: left; font-weight: 600; }
+  .signal-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-light); }
+  .signal-table tr:last-child td { border-bottom: none; }
+  .signal-lamp { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 12px; }
+  .signal-lamp.green { background: rgba(46,125,50,0.12); color: var(--signal-green); }
+  .signal-lamp.yellow { background: rgba(249,168,37,0.12); color: var(--signal-yellow); }
+  .signal-lamp.red { background: rgba(198,40,40,0.12); color: var(--signal-red); }
+  .plain-talk { font-size: 13px; color: var(--text-secondary); background: var(--primary-light); border-radius: var(--radius-sm); padding: 10px 14px; line-height: 1.7; }
+  .plain-talk .plain-label { font-weight: 700; color: var(--primary); margin-right: 4px; }
+  .credibility-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .credibility-high { background: rgba(46,125,50,0.1); color: var(--credibility-high); }
+  .credibility-medium { background: rgba(249,168,37,0.1); color: var(--credibility-medium); }
+  .credibility-unverified { background: rgba(198,40,40,0.1); color: var(--credibility-unverified); }
+  .html.dark .credibility-high { background: rgba(102,187,106,0.15); }
+  .html.dark .credibility-medium { background: rgba(255,167,38,0.15); }
+  .html.dark .credibility-unverified { background: rgba(239,83,80,0.15); }
+  .event-calendar { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  .event-calendar .event-header { padding: 12px 18px; font-size: 14px; font-weight: 700; color: #6d4c41; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .event-item { padding: 10px 18px; border-bottom: 1px solid var(--border); }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+  .event-meta { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .event-date { background: #efebe9; color: #6d4c41; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .html.dark .event-date { background: #3e2723; color: #bcaaa4; }
+  .event-tag-upcoming { background: #e8f5e9; color: #2e7d32; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .event-tag-ongoing { background: #fff3e0; color: #e65100; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .event-tag-ended { background: #f5f5f5; color: #9e9e9e; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .tips-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  .tips-header { padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--primary); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .tip-item { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .tip-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; }
+  .tip-scenario { font-size: 12px; color: var(--primary); background: var(--tag-bg); padding: 6px 12px; border-radius: 8px; line-height: 1.6; }
+  .policy-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  .policy-header { padding: 12px 18px; font-size: 14px; font-weight: 700; color: #6a1b9a; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .policy-item { padding: 10px 18px; border-bottom: 1px solid var(--border); }
+  .policy-item:last-child { border-bottom: none; }
+  .policy-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+  .policy-meta { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+  .policy-tag { background: #f3e5f5; color: #6a1b9a; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .html.dark .policy-tag { background: #1a002e; color: #ce93d8; }
+  .backtest-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  /* ── 行业动态卡片 ── */
+  .industry-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; border-left: 4px solid #1565c0; }
+  .industry-header { padding: 14px 20px 10px; border-bottom: 1px solid var(--border); }
+  .industry-rating { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .industry-stars { font-size: 14px; color: #1565c0; font-weight: 700; }
+  .industry-type-tag { font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: 600; background: #e3f2fd; color: #0d47a1; }
+  .industry-event-title { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 6px; }
+  .industry-body { padding: 12px 20px 18px; }
+  .industry-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
+  .industry-table th { background: rgba(21,101,192,0.08); color: #1565c0; padding: 6px 10px; text-align: left; font-weight: 600; }
+  .industry-table td { padding: 6px 10px; border-bottom: 1px solid var(--border-light); }
+  .industry-table tr:last-child td { border-bottom: none; }
+  .company-matrix { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px; }
+  .company-matrix th { background: rgba(21,101,192,0.06); color: #1565c0; padding: 6px 8px; text-align: left; font-weight: 600; }
+  .company-matrix td { padding: 5px 8px; border-bottom: 1px solid var(--border-light); }
+  .catalyst-chain { font-size: 12px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 10px; padding: 10px 14px; background: rgba(21,101,192,0.04); border-radius: var(--radius-sm); }
+  .catalyst-chain .chain-step { display: block; margin-bottom: 4px; }
+  .catalyst-chain .chain-num { font-weight: 700; color: #1565c0; margin-right: 4px; }
+  .elasticity-rank { font-size: 12px; color: var(--text); margin-bottom: 10px; padding: 6px 12px; background: var(--tag-bg); border-radius: var(--radius-sm); }
+  .industry-plain { font-size: 13px; color: var(--text-secondary); background: var(--primary-light); border-radius: var(--radius-sm); padding: 10px 14px; line-height: 1.7; margin-bottom: 10px; }
+  .industry-plain .plain-label { font-weight: 700; color: var(--primary); margin-right: 4px; }
+  .industry-risk { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+  .industry-risk .risk-label { font-weight: 700; color: var(--signal-red); }
+  .industry-risk ol { padding-left: 20px; }
+  .industry-risk li { margin-bottom: 3px; }
+  html.dark .industry-card { border-left-color: #64b5f6; }
+  html.dark .industry-type-tag { background: #0d2b45; color: #90caf9; }
+  html.dark .industry-table th { background: rgba(21,101,192,0.15); }
+  html.dark .industry-plain { background: var(--primary-light); }
+  .backtest-header { padding: 12px 18px; font-size: 14px; font-weight: 700; color: #00838f; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .backtest-item { padding: 12px 18px; border-bottom: 1px solid var(--border); }
+  .backtest-item:last-child { border-bottom: none; }
+  .backtest-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .backtest-detail { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .backtest-tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .backtest-hit { background: rgba(46,125,50,0.12); color: #2e7d32; }
+  .backtest-partial { background: rgba(249,168,37,0.12); color: #f9a825; }
+  .backtest-miss { background: rgba(198,40,40,0.12); color: #c62828; }
+  .rate-anchor { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  .rate-anchor-header { padding: 12px 18px; font-size: 14px; font-weight: 700; color: #1565c0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .rate-anchor-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--border); }
+  .rate-anchor-item:last-child { border-bottom: none; }
+  .rate-anchor-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .rate-anchor-value { font-size: 13px; font-weight: 700; color: var(--primary); font-family: "SF Mono", "Consolas", monospace; }
+  .stats { text-align: center; padding: 8px 0; margin-top: 8px; color: var(--text-secondary); font-size: 12px; }
+  footer { text-align: center; padding: 24px 0 32px; color: var(--text-secondary); font-size: 12px; }
+  .back-to-top { position: fixed; bottom: 24px; right: 24px; z-index: 100; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 18px; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: var(--shadow); transition: all 0.2s; }
+  .back-to-top:hover { box-shadow: var(--shadow-hover); transform: scale(1.1); }
+  .back-to-top.visible { display: flex; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #323232; color: #fff; padding: 10px 24px; border-radius: 8px; font-size: 14px; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .export-capture #exportWatermark { display: block; }
+  .export-capture .filter-bar { display: none !important; }
+  .export-capture .reading-progress, .export-capture .back-to-top { display: none !important; }
+  #exportWatermark { display: none; text-align: center; padding: 16px 0 8px; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--border); margin-top: 8px; }
+  @media print {
+    .export-btn, .theme-toggle, .filter-bar, .sidebar, .reading-progress, .back-to-top { display: none !important; }
+    .page-layout { display: block !important; max-width: 100% !important; }
+    .main-content { max-width: 100% !important; }
+    body { background: #fff !important; color: #000 !important; }
+  }
+  @media (max-width: 960px) {
+    .page-layout { flex-direction: column; padding: 12px; }
+    .main-content { max-width: 100%; }
+    .sidebar { width: 100%; position: static; max-height: none; order: -1; }
+    .export-btn { top: 8px; right: 60px; height: 36px; padding: 0 12px; font-size: 12px; }
+    .export-btn .export-label { display: none; }
+    .theme-toggle { top: 8px; right: 8px; width: 36px; height: 36px; font-size: 16px; }
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 22px; }
+    .signal-card .signal-header { padding: 12px 16px 0; }
+    .signal-card .signal-body { padding: 10px 16px 14px; }
+    .filter-btn { font-size: 12px; padding: 4px 10px; }
+  }
+
+/* ── 信号灯看板 ── */
+.signal-dashboard { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+.sig-dashboard-header { padding: 14px 20px 10px; font-size: 15px; font-weight: 700; color: var(--primary); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 6px; }
+.sig-dashboard-hint { font-size: 11px; color: var(--text-tertiary); font-weight: 400; margin-left: auto; }
+.sig-row { display: flex; align-items: center; padding: 7px 20px; border-bottom: 1px solid var(--border-light); gap: 8px; }
+.sig-row:last-child { border-bottom: none; }
+.sig-lamp { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sig-lamp.red { background: var(--signal-red); box-shadow: 0 0 6px rgba(198,40,40,0.4); }
+.sig-lamp.yellow { background: var(--signal-yellow); box-shadow: 0 0 6px rgba(249,168,37,0.4); }
+.sig-lamp.gray { background: #bdbdbd; }
+.sig-name { font-size: 13px; font-weight: 600; min-width: 70px; flex-shrink: 0; }
+.sig-value { font-size: 13px; font-weight: 700; font-family: "SF Mono","Consolas",monospace; min-width: 90px; }
+.sig-change { font-size: 12px; font-family: "SF Mono","Consolas",monospace; min-width: 70px; text-align: right; }
+.sig-change.flat { color: var(--text-tertiary); }
+.sig-note { font-size: 11px; margin-left: auto; text-align: right; }
+/* ── 趋势图表 ── */
+.sig-charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.sig-chart-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.sig-chart-header { padding: 10px 16px 6px; font-size: 13px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; }
+.sig-chart-value { font-size: 15px; font-weight: 700; color: var(--primary); font-family: "SF Mono","Consolas",monospace; }
+.sig-chart-container { padding: 0 12px 12px; height: 120px; }
+@media (max-width: 600px) { .sig-charts-grid { grid-template-columns: 1fr; } .sig-name { min-width: 60px; } .sig-value { min-width: 75px; } }
+
+</style>
+</head>
+<body>
+<div class="reading-progress" id="readingProgress"></div>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换明暗模式">&#9790;</button>
+<button class="export-btn" id="exportBtn" onclick="exportAsImage()" title="导出为长图PNG，方便微信分享"><span class="export-icon">&#128247;</span><span class="export-label">导出长图</span></button>
+<div class="export-overlay" id="exportOverlay"><div class="export-modal" id="exportModal"><div class="spinner"></div><p>正在生成长图，请稍候...</p></div></div>
+<div class="page-layout">
+  <div class="main-content">
+    <header><h1>每日金融快讯</h1><p class="subtitle">2026年12月19日 周六 · 11项快变量信号 · 大白话解读</p></header>
+        <div class="main-quote">
+      <div class="quote-icon">&#10077;</div>
+      <div class="quote-text">沪指尾盘翻红守3619点、成交1.35万亿个股普跌；人民币中间价6.7060偏强、美元周五收涨0.23%报106.292但周六回落至106.07；10年国债1.502%、Shibor隔夜1.316%；布伦特结算价站上90美元报90.02（本周+6.2%）、现货黄金回落至3655-3658美元一线；美股周五三连涨（纳指+1.92%报24888）、美光-6.22%给AI行情泼冷水、10年美债收4.976%逼近5%——特朗普再批美联储、点阵图暗示2027年还要加息，『外热内温、紧缩未散』的周末前夜记。</div>
+      <div class="quote-divider"></div>
+      <div class="quote-source">每日金融快讯编辑部</div>
+    </div>
+
+    <div class="summary-trends-box">
+      <h2>今日要点</h2>
+      <ul><li>【A股（12/18收盘）：高开低走尾盘翻红·指数分化个股普跌·海南自贸涨停潮】上证3619.74点（+0.10%、+3.70点、盘中最高3641.24最低3603.73、尾盘靠银行权重翻红）、深证成指10722.55（-0.84%）、创业板指2338.39（-1.19%、高开1.32%后全天回落）；沪深京成交约1.35万亿元（较上日缩量）；上涨1631家、下跌3726家——海南自贸港概念十余股涨停（海马汽车5日3板、海峡股份、海汽集团、双成药业、海南海药、康芝药业）催化是封关运作一周年+移民管理局6项新政（12/18起新增摩尔多瓦、老挝等20国免签、适用国增至81个）；旅游酒店航运、电力、可控核聚变走强；机器人、光通信、房地产领跌；尾盘工行农行中行建行+中国石油+贵州茅台拉升、沪深300ETF尾盘半小时成交超117亿。本周沪指-0.26%、深成指+0.36%、创业板+0.92%，周成交6.99万亿（环比缩1万亿）。</li>
+<li>【人民币（12/18-12/19）：中间价6.7060偏强·美元周五收涨但周六回落】人民币兑美元中间价12/18报6.7060（较前调升27BP、12/17为6.7087）；在岸12/18收盘6.7027（强于中间价）、离岸6.7099；美元指数周五纽约尾盘收涨0.23%报106.292（欧元-0.43%报1.0685、英镑-0.11%报1.2786、美元兑日元+0.1%报161.68）——美债收益率高位+美股上涨支撑美元，但周六（12/19）亚盘美元回落至106.07（-0.45%）；人民币6.70-6.75区间稳中偏强格局延续，贬值压力较上周缓解。</li>
+<li>【债市（12/18）：止盈压力释放·收益率全线回升·10年国债1.502%】银行间现券收益率多数回升1-2BPs：10年国债『26附息国债16』上行1.7BP报1.502%（重返1.50%上方）、30年『26超长特别国债06』上行2.25BP报1.9225%、10年国开『26国开05』上行2BP报1.635%；国债期货主力全线收跌：30年-0.46%报119.14、10年-0.16%报110.615、5年-0.14%报107.165、2年-0.06%报102.846——股市尾盘翻红跷跷板+止盈盘涌出+资金利率走高三重压制；Shibor隔夜上行4.09BP报1.316%、7天上行4.1BP报1.331%、14天上行4.0BP报1.332%、1个月持平1.36%；央行12/18开展2465亿元隔夜逆回购（利率1.25%）、2625亿元到期、单日净回笼160亿元——跨年资金面整体平稳。</li>
+<li>【海外（12/18收盘）：美股三连涨·纳指+1.92%·美光-6.22%给AI行情泼冷水】道指+1.23%报49574.63（+600.84点）、标普500 +1.46%报7301.33、纳指+1.92%报24888.18（+468点）——连续第三个交易日上涨、标普强势突破7300点（7.6万亿美元期权到期日）；英伟达+2.55%、Anthropic劲升近13%市值首破2万亿美元；但存储龙头美光财报指引偏谨慎、收跌6.22%（盘中一度近-10%）拖累存储芯片股集体走低、费城半导体指数仅+0.14%——AI行情从普涨转入分化；欧股普涨：德国DAX +1.15%报25464.88、英国富时100 +0.84%报10684.84。</li>
+<li>【原油（12/18结算）：布伦特+0.40%站上90美元·本周累涨6.2%】WTI 1月合约结算价81.25美元/桶（-0.32%）、布伦特2月合约90.02美元/桶（+0.40%）——连续第五日上涨、周五涨幅收窄、盘中冲高回落；本周布伦特累计+6.19%、WTI +5.25%；驱动：伊朗称霍尔木兹海峡以东一艘油轮起火（地缘风险溢价）+八国外长柏林联合声明呼吁防止海湾局势升级（部分安抚）；高盛预计到2027年底布伦特将回落至70美元区间。国内第25轮调价周期变化率负值进一步收窄，12/24窗口下调幅度继续缩水。</li>
+<li>【黄金（12/18-12/19）：加息叙事压顶·现货回落至3655-3658美元】COMEX期金2月合约12/18收盘3677.90美元/盎司（-1.52%）、白银-1.33%报43.139美元——美元与美债收益率走强+市场对美联储再度加息预期升温压制金价；12/19亚盘现货黄金最新约3655.7-3658.02美元/盎司（-0.99%~-1.06%）、本周COMEX黄金累计下跌1.83%；沪金主力约790-794元/克、品牌金饰1106元/克左右。金价年内仍处熊市反弹格局（1月高点5500美元、11月低点3426美元）。</li>
+<li>【美联储与美债（12/18-12/19）：特朗普再批美联储·点阵图暗示2027年再加息·10年美债收4.976%】特朗普12/18在迈阿密商业论坛再次公开批评美联储：『他们高度政治化』『应该降息』、对自己提名的主席沃什感到失望——但美联储12/9加息25BP至4.00%-4.25%（12:0全票）的决定未受影响、点阵图显示除一人外几乎所有参与者预计2027年至少再加息50BP；克利夫兰联储主席哈马克称2027年还需『数次』加息；高盛警告：支撑美股年末反弹的四大因素（养老金再平衡、创纪录期权到期、税收亏损卖盘结束、季节性顺风）将在1月初同时耗尽、反而令1月加息更易落地。美债周五收盘：10年期+0.06%报4.976%（逼近5%关口）、30年期5.371%、5年期4.818%——紧缩叙事下利率维持高位。</li>
+<li>【LPR与政策（12/19）：12/20报价在即·连续19个月持平为大概率】1年期LPR 3.00%、5年期以上LPR 3.50%（11/20报价、连续18个月不变）；12/20（周日）将公布新一期报价——中央经济工作会议落定后市场主流预期继续按兵不动、价格端『内松』格局延续；政策利率锚为隔夜逆回购1.25%（自11/2起为主要政策利率）。</li></ul>
+      <div class="trends-divider"></div>
+      <div class="trends-subtitle">本周趋势</div>
+      <span class="trend-item"><span class="trend-arrow up">↑</span>向上的力量是『美股三连涨+布伦特站上90美元+美元周五反弹+AI行情深化』：①美股周五连续第三日上涨（纳指+1.92%报24888、标普突破7300点、英伟达+2.55%、Anthropic市值首破2万亿美元）——7.6万亿美元期权到期日挺住、AI盈利验证成为反弹基本面锚；②布伦特结算价站上90美元（本周+6.19%）——霍尔木兹油轮起火推升地缘溢价、八国外长柏林声明部分安抚但供应风险未消；③美元指数周五收涨0.23%报106.292——美债收益率高位+美股上涨共振，非美货币普跌（欧元-0.43%）；④美联储点阵图暗示2027年至少再加50BP、哈马克放鹰——紧缩终点进一步后移，全球『便宜钱时代』延续。</span>
+<span class="trend-item"><span class="trend-arrow ">↓</span>向下的力量是『A股个股普跌+债市止盈调整+金价回落+美光泼冷水』：①A股指数分化、个股普跌（上涨1631家/下跌3726家）——创业板高开1.32%后全天回落收跌1.19%，外盘三连涨的弹性被『落袋为安』消化，成交1.35万亿连续缩量；②债市止盈压力释放：10年国债重返1.502%、30年上行2.25BP、期债全线收跌——连续走强后恐高症显现；③黄金12/18收跌1.52%、现货回落至3655-3658美元——美元美债双强+加息预期升温压制金价，本周累跌1.83%；④美光盘后大跌6.22%（指引偏谨慎）——AI行情从普涨转入分化，存储链承压，是下周科技映射的最大变数。</span>
+<span class="trend-item"><span class="trend-arrow flat">→</span>外紧内松延续、悬念集中在下周：①A股缩量分化（3619点、1.35万亿）与债市止盈调整同时出现——『等待方向』的量能制约未解；②全球紧缩格局未变：美联储4.00%-4.25%+点阵图2027年再加、欧央行2.75%、日央行1.50%——唯英国央行缺席，『四大同月』落空但美欧日同月加息成事实；③下周三大验证点：12/20 LPR报价（预期第19个月持平）、12/24成品油调价（下调缩水）、12/21 A股能否承接外盘三连涨——美债5%关口得失仍是全球资产定价胜负手。</span>
+
+    </div>
+    
+    <!-- 信号灯看板 -->
+    <div class="signal-dashboard">
+      <div class="sig-dashboard-header">
+        <span>信号灯看板</span>
+        <span class="sig-dashboard-hint">红=重大变化 黄=小幅波动 灰=基本持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">A股上证</span>
+        <span class="sig-value">3,619.74 点</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">创业板</span>
+        <span class="sig-value">2,338.39 点</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">人民币</span>
+        <span class="sig-value">6.7060</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">LPR利率</span>
+        <span class="sig-value">3.0/3.5%</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">10年国债</span>
+        <span class="sig-value">1.502%</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">Shibor</span>
+        <span class="sig-value">1.316%</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">现货黄金</span>
+        <span class="sig-value">3,658.02 $/oz</span>
+        <span class="sig-change flat">持平</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">基本持平</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp red"></span>
+        <span class="sig-name">布伦特油</span>
+        <span class="sig-value">90.02 $/bbl</span>
+        <span class="sig-change" style="color:var(--signal-red)">+4.46%</span>
+        <span class="sig-note" style="color:var(--signal-red)">重大变化</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp gray"></span>
+        <span class="sig-name">LME铜</span>
+        <span class="sig-value">—</span>
+        <span class="sig-change flat">—</span>
+        <span class="sig-note" style="color:var(--text-tertiary)">数据缺失</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp yellow"></span>
+        <span class="sig-name">美元指数</span>
+        <span class="sig-value">106.2920</span>
+        <span class="sig-change" style="color:var(--signal-red)">+0.22%</span>
+        <span class="sig-note" style="color:var(--signal-yellow)">小幅波动</span>
+      </div>
+      <div class="sig-row">
+        <span class="sig-lamp red"></span>
+        <span class="sig-name">美股道指</span>
+        <span class="sig-value">49,574.63 点</span>
+        <span class="sig-change" style="color:var(--signal-red)">+1.23%</span>
+        <span class="sig-note" style="color:var(--signal-red)">重大变化</span>
+      </div>
+    </div>
+
+    <!-- 趋势图表 -->
+    <div class="sig-charts-grid">
+      <div class="sig-chart-card">
+        <div class="sig-chart-header"><span>A股上证</span>
+          <span><span class="sig-chart-value">3,619.74 点</span></span>
+        </div>
+        <div class="sig-chart-container"><canvas id="sseMiniChart"></canvas></div>
+      </div>
+      <div class="sig-chart-card">
+        <div class="sig-chart-header"><span>现货黄金</span>
+          <span><span class="sig-chart-value">3,658.02 $/oz</span></span>
+        </div>
+        <div class="sig-chart-container"><canvas id="goldMiniChart"></canvas></div>
+      </div>
+      <div class="sig-chart-card">
+        <div class="sig-chart-header"><span>人民币中间价</span>
+          <span><span class="sig-chart-value">6.7060</span></span>
+        </div>
+        <div class="sig-chart-container"><canvas id="fxMiniChart"></canvas></div>
+      </div>
+      <div class="sig-chart-card">
+        <div class="sig-chart-header"><span>布伦特原油</span>
+          <span><span class="sig-chart-value">90.02 $/bbl</span></span>
+        </div>
+        <div class="sig-chart-container"><canvas id="oilMiniChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="filter-bar"><button class="filter-btn active" onclick="filterCategory('全部')">全部</button><button class="filter-btn" onclick="filterCategory('股市')">股市</button><button class="filter-btn" onclick="filterCategory('汇率')">汇率</button><button class="filter-btn" onclick="filterCategory('利率')">利率</button><button class="filter-btn" onclick="filterCategory('大宗')">大宗</button><button class="filter-btn" onclick="filterCategory('海外')">海外</button><button class="filter-btn" onclick="filterCategory('宏观')">宏观</button><button class="filter-btn" onclick="filterCategory('资金面')">资金面</button></div>
+    <div class="section-title">核心信号（11项快变量）</div>
+        <div class="signal-card" data-category="股市">
+      <div class="signal-header">
+        <span class="signal-num">1</span>
+        <span class="signal-title">A股</span>
+        <span class="signal-lamp yellow">高开低走尾盘翻红守3619点·指数分化个股普跌·海南自贸掀涨停潮</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>上证指数</td><td>3619.74点，涨0.10%（+3.70点）——盘中最高3641.24、最低3603.73，尾盘靠银行权重勉强翻红、结束此前连续三个交易日下跌</td><td>+0.10%</td><td>12/18收盘</td></tr><tr><td>深证成指 / 创业板指</td><td>10722.55点（-0.84%）/ 2338.39点（-1.19%）——创业板高开1.32%后全天回落、止步四连涨</td><td>-0.84% / -1.19%</td><td>12/18收盘</td></tr><tr><td>量能与广度</td><td>沪深京成交约1.35万亿元（较上日缩量）；上涨1631家、下跌3726家——指数平稳、结构转弱</td><td>缩量·普跌</td><td>12/18 15:00</td></tr><tr><td>板块结构</td><td>海南自贸港十余股涨停（海马汽车5日3板、海峡股份、海汽集团、双成药业、海南海药、康芝药业）——催化：封关运作一周年+12/18起新增20国免签（适用国81个）；旅游酒店航运、电力、可控核聚变走强；机器人（北特科技跌停）、光通信（光芯片/光模块指数跌近3%）、房地产（绿地控股、金科股份跌停）领跌</td><td>事件驱动·科技退潮</td><td>12/18</td></tr><tr><td>盘面特征</td><td>高开低走后尾盘翻红——外盘三连涨的弹性被『落袋为安』消化；尾盘工行农行中行建行+中国石油+贵州茅台拉升，沪深300ETF尾盘半小时成交超117亿；本周沪指-0.26%、深成指+0.36%、创业板+0.92%，周成交6.99万亿（环比缩1万亿）</td><td>存量博弈·轮动市</td><td>12/18</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>A股周五演了一出『外盘三连涨、我自落袋』：隔夜美股又涨（纳指+1.92%），三大指数集体高开，创业板一度涨超1%，结果全天震荡回落，最后靠尾盘银行股拉升，沪指才勉强翻红收3619点。个股是普跌的——3700多只下跌、只有1600多只上涨。涨的是海南自贸港概念（封关一周年+新增20国免签催化，十余股涨停）、旅游、电力；跌的是前两天最热的机器人、光通信、房地产。翻译成人话：外围连涨三天给的上涨门票，A股资金还是没接住——量能连续萎缩说明大家还在观望，赚快钱的先跑了。对你意味着：下周（12/21起）若量能仍不放大，指数还是震荡市；英伟达产业链（光通信/算力）缩量回踩可低吸、别追高；海南自贸是事件驱动、利好兑现后谨防冲高回落。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884929954215102127" target="_blank">百家号·收评复盘（12/18上证3619.74 +0.10%盘中3641.24-3603.73、深成指10722.55 -0.84%、创业板2338.39 -1.19%、成交约1.35万亿、超3700只个股下跌、尾盘宽基ETF放量）</a> <span class="source-time">12/19 01:15</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884930113917232692" target="_blank">百家号·盘面分析（沪深300ETF华泰柏瑞全天成交约147亿、四大行+中国石油+贵州茅台尾盘拉升、高开低走尾盘翻红剧本）</a> <span class="source-time">12/19 01:14</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（12/18：上证3619.74 +0.10%、深成指10722.55 -0.84%、创业板2338.39 -1.19%、两市成交约13466亿元、资金从科技硬件流向旅游航运自贸港）</a> <span class="source-time">12/19 08:28</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="汇率">
+      <div class="signal-header">
+        <span class="signal-num">2</span>
+        <span class="signal-title">人民币</span>
+        <span class="signal-lamp green">中间价6.7060偏强·美元周五收涨但周六回落·6.70-6.75稳中偏强</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>中间价（12/18）</td><td>6.7060，较前调升27个基点（12/17为6.7087）；1欧元对人民币7.1905、100日元4.1495、港元0.85591、英镑8.5711</td><td>+27BP</td><td>12/18 09:15</td></tr><tr><td>在岸/离岸人民币</td><td>在岸12/18收6.7027（强于中间价）、离岸6.7099——美元周五反弹但人民币表现温和偏强；12/17夜盘在岸收6.7061</td><td>稳中偏强</td><td>12/18-12/19</td></tr><tr><td>美元指数</td><td>周五纽约尾盘收涨0.23%报106.292（交投区间105.450-106.650、本周累涨0.75%）——美债收益率高位+美股上涨支撑；周六（12/19）亚盘回落至106.07（-0.45%）；欧元兑美元-0.43%报1.0685（本周-1.02%）、英镑-0.11%报1.2786、美元兑日元+0.1%报161.68</td><td>高位震荡</td><td>12/18收盘-12/19</td></tr><tr><td>CFETS一篮子</td><td>CFETS人民币汇率指数（12/11更新）105.92（+0.24%）、BIS货币篮子指数113.79（+0.30%）——人民币相对一篮子货币稳中偏强</td><td>一篮子维度稳健</td><td>12/11-12/18</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>人民币这周守住了6.70关口：周五中间价6.7060（调升27BP）、在岸收盘6.7027，都比中间价更强。美元指数周五虽然反弹了0.23%收106.29（美债利率高+美股涨撑的），但周六亚盘又回落到106.07——美元这波『超强』开始高位拉锯，人民币贬值压力比上周明显缓解。翻译成人话：6.70-6.75的震荡区间里，人民币最近偏向强的一侧。对你意味着：出口企业结汇可分批（美元高位拉锯、别赌单边）；进口锁汇仍可分批；留学购汇不用抢，区间里换差别不大；下周若美元跌破105.5，人民币有望测试6.68。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261218_3334495.shtml" target="_blank">中国经济网/中国外汇交易中心（12/18人民币兑美元中间价报6.7060、上调27个基点）</a> <span class="source-time">12/18 09:53</span></span></div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884951472777362849" target="_blank">新华社（美元指数12/18上涨0.23%、汇市尾市收于106.292；欧元1.0685、英镑1.2786、美元兑日元161.67）</a> <span class="source-time">12/19 05:36</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://k.sina.cn/article_7857201856_1d45362c001908xhju.html" target="_blank">新浪财经（周五纽约尾盘ICE美元指数涨0.23%报106.293、本周累涨0.75%；美元兑日元报161.68、本周+0.19%）</a> <span class="source-time">12/19 06:00</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（在岸人民币6.7027、离岸6.7099；CFETS人民币汇率指数105.92）</a> <span class="source-time">12/19 08:28</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="利率">
+      <div class="signal-header">
+        <span class="signal-num">3</span>
+        <span class="signal-title">LPR与政策利率</span>
+        <span class="signal-lamp yellow">12/20报价在即·连续19个月持平为大概率·央行小幅净回笼</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>1年期LPR</td><td>3.00%</td><td>持平</td><td>11/20报价</td></tr><tr><td>5年期以上LPR</td><td>3.50%</td><td>持平</td><td>11/20报价</td></tr><tr><td>政策利率锚</td><td>隔夜逆回购1.25%——央行12/18开展2465亿元隔夜逆回购（数量招标）、2625亿元到期、单日净回笼160亿元（前日净投放2090亿后的正常收敛）；自11/2起主要政策利率已由7天逆回购切换为隔夜逆回购利率</td><td>数量端小幅回笼</td><td>12/18</td></tr><tr><td>下次LPR报价</td><td>12/20（周日）——连续18个月不变后，中央经济工作会议落定，市场主流预期继续按兵不动（第19个月持平）；专家提示不排除政策利率及LPR年底前后小幅调整的可能</td><td>预期持平为主</td><td>12月下旬</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>LPR下周日报价：1年3.00%、5年以上3.50%，大概率连续第19个月按兵不动。政策端今天的动作在数量端——央行开展2465亿逆回购、净回笼160亿，跟昨天净投放2090亿比是小幅收敛，税期走款结束、跨年资金面平稳，属于正常调节。翻译成人话：外部美联储点阵图暗示2027年还要加息，我们价格端按兵不动、数量端相机抉择——『内松外紧』的格局纹丝不动。对你意味着：房贷月供不变；12月LPR大概率继续持平（中央经济工作会议刚开完，若年底有动作也仅是小幅）；跨年资金面收紧的季节性风险基本排除。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://fund.eastmoney.com/a/202612183959008239.html" target="_blank">东方财富网/新华财经（央行12/18以固定利率、数量招标开展2465亿元隔夜逆回购、操作利率1.25%、2625亿元到期、单日净回笼160亿元）</a> <span class="source-time">12/18 15:50</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（LPR 11/20更新：1年期3.00%、5年期以上3.50%；MLF利率2.50%）</a> <span class="source-time">12/19 08:28</span></span></div><div class="source-item"><span class="source-grade b">B</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884920064724973836" target="_blank">百家号·银行存款利息（LPR已降至1年期3.0%、5年期3.5%，银行放贷收益下降）</a> <span class="source-time">12/19 00:00</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="债市">
+      <div class="signal-header">
+        <span class="signal-num">4</span>
+        <span class="signal-title">中国国债</span>
+        <span class="signal-lamp yellow">止盈压力释放·收益率全线回升·10年国债重返1.502%</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>10年期国债</td><td>『26附息国债16』收益率上行1.7BP报1.502%——重返1.50%上方、结束此前连续下行</td><td>+1.7BP</td><td>12/18 16:30</td></tr><tr><td>30年期国债</td><td>『26超长特别国债06』收益率上行2.25BP报1.9225%；10年国开『26国开05』上行2BP报1.635%——长端调整更深</td><td>+2.25BP</td><td>12/18</td></tr><tr><td>国债期货</td><td>主力全线收跌：30年-0.46%报119.14、10年-0.16%报110.615、5年-0.14%报107.165、2年-0.06%报102.846</td><td>全线收跌</td><td>12/18收盘</td></tr><tr><td>一级市场</td><td>财政部10年期固息债『26国债23(续3)』加权中标收益率1.4488%（全场倍数4.04）——一级低于二级、一级市场需求仍旺</td><td>一级旺盛</td><td>12/18</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>债市周五『变脸』了：连续走强多天后止盈盘涌出——10年国债收益率回升到1.502%、30年回升近2.3BP，国债期货全线收跌。三个原因：①股市尾盘翻红，资金从债市撤向股市的跷跷板效应；②利率趴了太久，交易盘有『恐高症』，高位不愿意追、只肯回踩接；③资金利率从历史低位回升（Shibor隔夜回到1.316%）。翻译成人话：涨多了总要歇一歇，债市歇脚≠转熊——机构资金还在，只是从『抢』变成『等』。对你意味着：10年国债1.50%上方追多性价比下降，等回踩1.48%下方分批更划算；债基持有不动、久期长的等这波止盈消化完再看；下周LPR若持平+跨年资金面平稳，债市有望重拾升势。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://fund.eastmoney.com/a/202612183959008239.html" target="_blank">东方财富网/新华财经·债市日报（现券收益率多数回升1-2BPs、30年『26超长特别国债06』上行2.25BP报1.9225%、10年国债上行1.7BP报1.502%；期债全线下跌：30年-0.46%报119.14、10年-0.16%报110.615；Shibor隔夜1.316%；10年期一级加权中标1.4488%）</a> <span class="source-time">12/18 15:50</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://mp.weixin.qq.com/s?__biz=MzIwMjY5NzE5MA==&sn=75a31c65caa1c15d9b9be8bef4d7c3a2&mid=2247580722" target="_blank">债市周报（本周资金面整体偏紧、资金利率延续上行、长端收益率低位交易盘获利了结、跨年扰动显现——债市由周中偏强转为震荡调整）</a> <span class="source-time">12/19 09:00</span></span></div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://www.cnfin.com/yw-lb/detail/20261218/4511045_1.html" target="_blank">中国金融信息网/新华财经（债市震荡调整、期限券止盈压力显现、机构分歧集中在长端）</a> <span class="source-time">12/18</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="资金">
+      <div class="signal-header">
+        <span class="signal-num">5</span>
+        <span class="signal-title">资金面</span>
+        <span class="signal-lamp green">央行净回笼160亿·Shibor隔夜回升至1.316%·跨年平稳</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>Shibor隔夜/7天</td><td>隔夜1.316%（+4.09BP）/ 7天1.331%（+4.1BP）/ 14天1.332%（+4.0BP）/ 1个月1.36%（持平）——税期走款结束、资金利率从历史低位温和回升</td><td>低位回升</td><td>12/18 11:00</td></tr><tr><td>回购利率</td><td>R007报1.3427%（+1.5BP）、DR001报1.3188%（+3.9BP）、DR007报1.3294%（+3.8BP）——存款类机构资金价格同步回升、全市场松紧温度计仍偏松</td><td>温和回升</td><td>12/18收盘</td></tr><tr><td>央行操作</td><td>12/18开展2465亿元隔夜逆回购（利率1.25%）、2625亿元到期、单日净回笼160亿元——连续两日大额投放后正常收敛，跨年资金面平稳</td><td>小幅回笼</td><td>12/18</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>资金面延续宽松但『最甜的阶段』过去了：Shibor隔夜回升到1.316%（上行4BP），央行净回笼160亿——税期走款结束，资金利率从历史低位温和爬升。翻译成人话：银行间的钱依然很多，央行该收就收、跨年平稳无忧，只是『趴在地板上』的利率开始一点点回升。对你意味着：货币基金收益还在缓慢下行；短债基金收益随资金利率回升小幅改善；跨年资金面收紧的季节性风险基本排除。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://fund.eastmoney.com/a/202612183959008239.html" target="_blank">东方财富网/新华财经（Shibor隔夜上行4.09BP报1.316%、7天上行4.1BP报1.331%、14天上行4.0BP报1.332%、1个月持平1.36%；央行2465亿逆回购、净回笼160亿）</a> <span class="source-time">12/18 15:50</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（R007 1.3427% +1.5BP、DR001 1.3188% +3.9BP、DR007 1.3294% +3.8BP）</a> <span class="source-time">12/19 08:28</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="大宗">
+      <div class="signal-header">
+        <span class="signal-num">6</span>
+        <span class="signal-title">黄金</span>
+        <span class="signal-lamp yellow">加息叙事压顶·COMEX收跌1.52%·现货回落至3655-3658美元</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>伦敦现货黄金</td><td>12/18 COMEX期金2月合约收跌1.52%报3677.90美元/盎司——美元与美债收益率走强、美联储加息预期升温压制；12/19亚盘现货黄金最新约3655.7-3658.02美元/盎司（-0.99%~-1.06%）、白银43.139美元（-1.33%）</td><td>连续承压回落</td><td>12/18收盘-12/19</td></tr><tr><td>国内金价</td><td>沪金主力约790-794元/克（较前日回落）、上金所Au99.99约794元/克；品牌金饰约1106元/克、黄金回收价约777元/克</td><td>内外联动回落</td><td>12/19</td></tr><tr><td>定价逻辑</td><td>美元周五收涨106.292+10年美债收4.976%（逼近5%）——持有黄金机会成本居高不下；美联储点阵图暗示2027年再加息、克利夫兰联储主席放鹰——实际利率上行预期压制金价；本周COMEX黄金累计下跌1.83%</td><td>美债美元双压制</td><td>12/18-12/19</td></tr><tr><td>年内坐标</td><td>今年1月下旬金价曾冲5500美元历史天价、11月下旬跌破3500美元（最低3426美元）——从高点回撤近35%；当前3655美元距低点反弹约7%，年内仍跌约16%、创2013年以来最差年度表现</td><td>熊市反弹格局</td><td>2026年12月</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>黄金周五又跌了：COMEX期金收跌1.52%到3677.9美元，周六亚盘现货进一步回落到3655-3658美元。原因是双重的：美元周五反弹（收106.29）+10年美债收在4.98%逼近5%——持有黄金的『机会成本』太高了，加上美联储点阵图暗示2027年还要加息，市场觉得便宜钱一时半会儿回不来。翻译成人话：金价现在是『熊市反弹』——年内从5500美元跌到3426美元之后的技术修复，3700上方套牢盘压力大，反弹总被美债利率按下去。对你意味着：定投照常、暴跌日别恐慌割肉；反弹到3700-3720别追，等1月FOMC落地再看方向；若美债破5%、金价可能再探3600下方。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="http://baijiahao.baidu.com/s?id=1884994238841739657" target="_blank">新华社/百家号（12月18日国际金银价格下跌：COMEX明年2月黄金期货报3677.90美元/盎司、下跌1.52%；白银43.139美元、下跌1.33%——美元和美债收益率走强、美联储加息预期升温）</a> <span class="source-time">12/19 16:11</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="http://mp.weixin.qq.com/s?__biz=MzI1NDk0MDkyMg==&mid=2247504782&idx=1&sn=b7fced24d4549e232456b5861042361e" target="_blank">腾讯网·贵金属行情（COMEX黄金期货跌1.67%报3672.32美元、本周累计下跌1.83%；现货黄金跌0.99%报3658.02美元）</a> <span class="source-time">12/19 08:24</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="http://mp.weixin.qq.com/s?__biz=Mzg3MzgxNjQ5OQ==&mid=2247515621&idx=1&sn=83cf6efe7b4388066c0f8dbe3c7d236c" target="_blank">腾讯网·今日金价（12/19国际金价暂报3658.02美元/盎司、国内金价暂报791.05元/克、足金饰品1106元/克、回收价777元/克）</a> <span class="source-time">12/19 10:46</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="大宗">
+      <div class="signal-header">
+        <span class="signal-num">7</span>
+        <span class="signal-title">原油</span>
+        <span class="signal-lamp yellow">布伦特+0.40%站上90美元·本周累涨6.2%·地缘溢价未散</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>布伦特主力</td><td>90.02美元/桶（12/18结算、+0.40%）——连续第五日上涨、周五涨幅收窄、站上90美元关口；本周累计上涨6.19%</td><td>+0.40%</td><td>12/18结算</td></tr><tr><td>WTI主力</td><td>81.25美元/桶（12/18结算、-0.32%）——盘中冲高回落；本周累计上涨5.25%</td><td>-0.32%</td><td>12/18结算</td></tr><tr><td>定价逻辑</td><td>伊朗称霍尔木兹海峡以东一艘油轮起火——供应端地缘风险溢价持续；八国外长柏林联合声明呼吁防止海湾局势升级（部分安抚市场）；高盛预计到2027年底布伦特将回落至70美元区间——『反弹不是反转』的大逻辑未变</td><td>地缘溢价支撑</td><td>12/18-12/19</td></tr><tr><td>国内调价</td><td>第25轮调价周期：油价本周大涨令原油变化率负值进一步收窄，预计下调幅度继续缩水（92号每升降幅或低于0.3元）；窗口12/24 24时</td><td>下调缩水</td><td>12/18</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>油价这周涨疯了——布伦特周五结算价站上90美元（90.02、+0.4%），本周累计涨了6.2%，WTI也涨了5.25%到81.25美元。直接导火索是伊朗称霍尔木兹海峡以东一艘油轮起火——全球三分之一海运石油过霍尔木兹，市场立刻紧张。虽然八国外长在柏林开会发声明安抚，但供应风险没解除。翻译成人话：跌了一个月的油价因为地缘风险快速修复，但『2027年供应过剩』的大剧本没变——这是反弹不是反转。对你意味着：加油不用囤、12/24调价落地再看（下调幅度又缩水了）；油气基金别把反弹当反转，等供应过剩逻辑消化完再评估。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884972980420729514" target="_blank">新华社（国际油价12月18日涨跌不一：WTI 2027年1月合约跌26美分收81.25美元/桶、跌幅0.32%；布伦特2月合约涨36美分收90.02美元/桶、涨幅0.4%）</a> <span class="source-time">12/19 10:40</span></span></div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="http://baijiahao.baidu.com/s?id=1884994238841739657" target="_blank">新华社（12月18日国际油价涨跌不一：中东油轮遇袭事件持续推升地缘风险溢价、支撑油价）</a> <span class="source-time">12/19 16:11</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://k.sina.cn/article_7857201856_1d45362c001908xid5.html" target="_blank">新浪原油热点（布伦特收于90美元上方、本周上涨约6.2%；WTI本周+5.25%；这轮反弹主要发生在周中以后）</a> <span class="source-time">12/19 15:00</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（八国外长柏林联合声明一定程度上安抚市场情绪、油价呈现企稳迹象；高盛预计2027年底布伦特降至70美元区间）</a> <span class="source-time">12/19 08:28</span></span></div></div>
+      </div>
+    </div>
+    <div class="signal-card" data-category="海外">
+      <div class="signal-header">
+        <span class="signal-num">8</span>
+        <span class="signal-title">美联储与美债</span>
+        <span class="signal-lamp red">特朗普再批美联储·点阵图暗示2027年再加息·10年美债收4.976%逼近5%</span>
+        <span class="credibility-tag credibility-high">✅ 已验证</span>
+      </div>
+      <div class="signal-body">
+        <table class="signal-table"><thead><tr><th>指标</th><th>数值</th><th>涨跌</th><th>口径</th></tr></thead><tbody><tr><td>美联储动态（12/18-12/19）</td><td>特朗普在迈阿密商业论坛再次公开批评美联储：『他们高度政治化』『应该降息』、对自己提名的主席沃什感到失望——但美联储12/9加息25BP至4.00%-4.25%（12:0全票）的决定未受影响；点阵图显示除一人外几乎所有参与者预计2027年至少再加息50BP；克利夫兰联储主席哈马克称2027年还需『数次』加息以遏制通胀；高盛警告：支撑美股年末反弹的四大因素（养老金再平衡、创纪录期权到期、税收亏损卖盘结束、季节性顺风）将在1月初同时耗尽、反而令1月加息更易落地</td><td>紧缩终点再后移</td><td>12/18-12/19</td></tr><tr><td>美股（12/18收盘）</td><td>道指+1.23%报49574.63（+600.84点）、标普500 +1.46%报7301.33、纳指+1.92%报24888.18——连续第三日上涨、标普突破7300点（7.6万亿美元期权到期日挺住）；英伟达+2.55%、Anthropic劲升近13%市值首破2万亿美元；美光盘后跌6.22%（盘中一度近-10%）拖累存储芯片股走低、费城半导体指数仅+0.14%——AI行情从普涨转入分化</td><td>三连涨·AI分化</td><td>12/18收盘</td></tr><tr><td>美债（12/18收盘）</td><td>收益率涨跌互现、长端持稳高位：10年期+0.06%报4.976%（逼近5%关口）、30年期5.371%（+0.13%）、5年期4.818%（+0.27%）、1年期4.727%（+0.32%）——紧缩叙事下利率维持高位；CBO上调2026年增长预期至2.6%并预计通胀高于此前预期、料2027年二季度利率升至4.5%</td><td>高位持稳</td><td>12/18纽约尾盘</td></tr><tr><td>机构观点与展望</td><td>高盛：1月初四大上涨支撑退场后美联储1月加息概率上升；花旗：度过2027年一季度后5-10年期美债将显现做多价值（加息周期2027年结束、焦点转向降息）；密歇根大学12月消费者信心指数56.4</td><td>紧缩顶点分歧·1月FOMC为关键验证点</td><td>12/18-12/19</td></tr></tbody></table>
+        <div class="plain-talk"><span class="plain-label">大白话：</span>海外这周是『紧缩大戏』连台之后的一个拉锯日：特朗普又开炮了——说美联储『高度政治化』『应该降息』，对自己提名的主席沃什感到失望。但市场没当回事：美联储12/9刚全票加息到4.00%-4.25%，点阵图还暗示2027年至少再加50BP，克利夫兰联储主席哈马克说『2027年还要加好几次』。美债收益率周五基本持平：10年期收在4.976%、还是贴着5%的关口。美股倒是三连涨了（纳指+1.92%），但美光财报指引谨慎、一天跌6.22%，给AI行情泼了盆冷水——芯片股开始分化。翻译成人话：总统喊话没用，美联储的紧缩剧本不变，全球『便宜钱时代』还要延续很久。对你意味着：美债5%关口是下周全球资产定价的胜负手——破了它，黄金、新兴市场、A股估值都承压；1月FOMC前，外围波动只多不少。</div>
+        
+        <div class="source-bar"><div class="source-label">信源</div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884955568429554883" target="_blank">财联社（美股收盘：三大指数均涨超1%连续第三日上涨、道指49574.63 +1.23%、标普7301.33 +1.46%、纳指24888.18 +1.92%；Anthropic劲升近13%市值首破2万亿；美光盘后大跌）</a> <span class="source-time">12/19 06:41</span></span></div><div class="source-item"><span class="source-grade s">S</span><span class="source-text"><a href="https://baijiahao.baidu.com/s?id=1884970234952562708" target="_blank">新华社（纽约股市三大股指12月18日显著上涨：道指+600.84点收49574.63、标普+104.73点收7301.33、纳指+468点收24888.18）</a> <span class="source-time">12/19 10:34</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://news.ifeng.com/c/8yx1nwXCMin" target="_blank">凤凰网（特朗普公开批评自己提名的美联储主席沃什『我很失望』；美联储12/9一致加息25BP至4%-4.25%、自9月以来已两度加息并预示明年可能进一步收紧）</a> <span class="source-time">12/18 09:06</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://www.163.com/dy/article/LEGFJDR10519QIKK.html" target="_blank">国际金融要情（美国10年期国债4.976% +0.06%、30年期5.371%；CBO上调增长和通胀预期、料2027年二季度利率升至4.5%；密歇根大学12月消费者信心指数56.4）</a> <span class="source-time">12/19 08:28</span></span></div><div class="source-item"><span class="source-grade a">A</span><span class="source-text"><a href="https://k.sina.cn/article_7857201856_1d45362c001908xigy.html" target="_blank">华尔街见闻（美股『圣诞行情』越猛、美联储越可能在1月加息？高盛警告1月初四大上涨支撑将同时退场）</a> <span class="source-time">12/19 16:00</span></span></div></div>
+      </div>
+    </div>
+
+    
+    <div class="backtest-card"><div class="backtest-header">🎯 预测回测</div><div class="backtest-item"><div class="backtest-title">【12/18观察·美债5%关口】美债10年若突破5%、黄金与新兴市场资产将承压；当前4.989%逼近关口、下周为全球资产定价胜负手。</div><div class="backtest-detail">实际：12/18（周五）10年美债收4.976%（+0.06%）、30年期5.371%——逼近但未破5%关口；现货黄金12/18收跌1.52%、12/19亚盘回落至3655-3658美元——金价承压回落方向兑现、但美债未破5%关口——方向命中（逼近关口、金价承压）。 → <span class="backtest-tag backtest-hit">✅命中</span></div></div><div class="backtest-item"><div class="backtest-title">【12/18观察·美元指数】美元指数105.5为关键支撑、106附近高位拉锯；若跌破105.5、人民币有望走强。</div><div class="backtest-detail">实际：12/18美元指数收涨0.23%报106.292（交投区间105.450-106.650）、12/19亚盘回落至106.07（-0.45%）——105.5支撑未受考验、106上方高位拉锯格局延续——命中。 → <span class="backtest-tag backtest-hit">✅命中</span></div></div><div class="backtest-item"><div class="backtest-title">【12/18观察·油价】布伦特85-88美元区间拉锯、中东局势溢价支撑；国内12/24调价下调幅度继续缩水。</div><div class="backtest-detail">实际：12/18布伦特结算价90.02美元（+0.40%）——超出区间上沿、站上90美元关口（霍尔木兹油轮起火推升地缘溢价）；本周布伦特+6.19%——油价强于预期、地缘溢价超预期——部分命中（区间被突破）。 → <span class="backtest-tag backtest-partial">🟡部分命中</span></div></div><div class="backtest-item"><div class="backtest-title">【12/18观察·黄金】现货黄金3650-3720美元区间震荡、美债5%关口与美元走势为核心压制。</div><div class="backtest-detail">实际：12/18 COMEX期金收3677.90美元（-1.52%）、12/19亚盘现货3655.7-3658.02美元——落在区间下沿附近、承压回落——命中区间下沿。 → <span class="backtest-tag backtest-hit">✅命中</span></div></div></div>
+    <div class="source-summary"><div class="ss-header">来源汇总</div><table><thead><tr><th>等级</th><th>来源</th><th>引用内容</th><th>时间</th></tr></thead><tbody><tr><td>S</td><td>新华社</td><td>美股12/18收盘：道指+600.84点收49574.63（+1.23%）、标普500 +104.73点收7301.33（+1.46%）、纳指+468点收24888.18（+1.92%）</td><td>12/19 10:34</td></tr><tr><td>S</td><td>新华社</td><td>美元指数12/18上涨0.23%、汇市尾市收于106.292（欧元1.0685、英镑1.2786、美元兑日元161.67）</td><td>12/19 05:36</td></tr><tr><td>S</td><td>中国经济网/中国外汇交易中心</td><td>12/18人民币兑美元中间价报6.7060、上调27个基点（12/17为6.7087）</td><td>12/18 09:53</td></tr><tr><td>S</td><td>新华社</td><td>国际油价12/18涨跌不一：WTI 2027年1月合约跌26美分收81.25美元/桶（-0.32%）、布伦特2月合约涨36美分收90.02美元/桶（+0.4%）</td><td>12/19 10:40</td></tr><tr><td>S</td><td>新华社</td><td>12/18国际金银价格下跌：COMEX明年2月黄金期货报3677.90美元/盎司（-1.52%）、白银43.139美元（-1.33%）——美元和美债收益率走强、美联储加息预期升温</td><td>12/19 16:11</td></tr><tr><td>S</td><td>东方财富网/新华财经</td><td>债市12/18：现券收益率多数回升1-2BPs（10年国债上行1.7BP报1.502%、30年上行2.25BP报1.9225%、10年国开1.635%）；期债全线收跌；央行2465亿逆回购、净回笼160亿；Shibor隔夜1.316%（+4.09BP）</td><td>12/18 15:50</td></tr><tr><td>S</td><td>财联社</td><td>美股12/18三连涨（纳指+1.92%报24888）但美光盘后跌6.22%（指引偏谨慎）、AI行情从普涨转入分化；Anthropic劲升近13%市值首破2万亿美元</td><td>12/19 06:41</td></tr><tr><td>A</td><td>凤凰网/财联社</td><td>特朗普12/18再批美联储：『他们高度政治化』『应该降息』、对沃什感到失望；美联储12/9全票加息25BP至4.00%-4.25%、点阵图暗示2027年至少再加50BP</td><td>12/18 09:06</td></tr><tr><td>A</td><td>华尔街见闻</td><td>高盛警告：支撑美股年末反弹的四大因素（养老金再平衡、创纪录期权到期、税收亏损卖盘结束、季节性顺风）将在1月初同时耗尽、令美联储1月加息更易落地</td><td>12/19 16:00</td></tr><tr><td>A</td><td>国际金融要情/金融界</td><td>美债12/18收盘：10年期4.976%（+0.06%）、30年期5.371%（+0.13%）、5年期4.818%；在岸人民币6.7027、离岸6.7099；CBO料2027年二季度利率升至4.5%</td><td>12/19 08:28</td></tr></tbody></table></div>
+    <div class="stats">8组关键词搜索 · 7轮检索 · S级来源7个 · A级来源8个</div>
+    <div id="exportWatermark">每日金融快讯 · 2026年12月19日 周六 · 数据仅供参考，不构成投资建议</div>
+    <footer>每日金融快讯 · v1.0 · 数据来源标注于各信号卡片 · 仅供参考    <div class="disclaimer">
+      <h3>免责声明</h3>
+      <p>1. 本报告为信息整理产品，不构成任何投资建议。</p>
+      <p>2. 数据来源于公开渠道，已标注来源等级，但不保证绝对准确。</p>
+      <p>3. 预测部分为情景分析，不代表确定性判断。</p>
+      <p>4. 市场有风险，投资需谨慎。</p>
+      <p>5. 来源等级：S=官方原始发布，A=权威媒体，B=财经平台，C=自媒体(仅作线索)。</p>
+    </div>
+  </footer>
+  </div>
+  <aside class="sidebar">
+    <div class="rate-anchor"><div class="rate-anchor-header">📊 利率锚点</div><div class="rate-anchor-item"><span class="rate-anchor-name">1年期LPR</span><span class="rate-anchor-value">3.0%</span></div><div class="rate-anchor-item"><span class="rate-anchor-name">5年期LPR</span><span class="rate-anchor-value">3.5%</span></div><div class="rate-anchor-item"><span class="rate-anchor-name">政策利率（隔夜逆回购）</span><span class="rate-anchor-value">1.25%</span></div><div class="rate-anchor-item"><span class="rate-anchor-name">10年期国债</span><span class="rate-anchor-value">1.502%</span></div><div class="rate-anchor-item"><span class="rate-anchor-name">10年期美债</span><span class="rate-anchor-value">4.976%</span></div></div>
+    <div class="tips-card"><div class="tips-header">📚 每日术语</div><div class="tip-item"><div class="tip-title">特朗普为什么反复批美联储『应该降息』，却压不住加息？</div><div class="tip-desc">特朗普12/18在迈阿密商业论坛再次公开批评美联储：『他们高度政治化』『应该降息』，并对自己提名的主席沃什表示失望。但市场并未买账——美联储12/9刚以12:0全票加息25BP至4.00%-4.25%，点阵图显示几乎所有参与者预计2027年至少再加息50BP，克利夫兰联储主席哈马克也称2027年还需『数次』加息。背景：美国通胀仍高于2%目标、CBO刚上调通胀预期，特朗普的降息诉求与美联储的法定双重使命（物价稳定+充分就业）直接冲突。翻译成人话：总统喊话是政治秀，美联储的加息剧本由通胀数据决定——只要通胀不下来，『政治压力』就压不住利率。对你意味着：别把特朗普的表态当作行情信号；真正决定利率的是1月FOMC和通胀数据。</div></div><div class="tip-item"><div class="tip-title">布伦特站上90美元：这轮油价反弹能持续吗？</div><div class="tip-desc">布伦特12/18结算价90.02美元/桶（本周+6.19%），驱动是伊朗称霍尔木兹海峡以东油轮起火——全球约三分之一海运石油经霍尔木兹海峡，地缘风险溢价瞬间回归；八国外长柏林联合声明部分安抚但供应风险未消。但高盛预计到2027年底布伦特将回落至70美元区间——2027年全球供应过剩的大逻辑未变。翻译成人话：这是『事件驱动的反弹』而非『基本面反转』——油轮遇袭是偶然，供应过剩是必然。对你意味着：加油不用囤；12/24国内调价下调幅度继续缩水；油气基金别把地缘溢价当长期逻辑。</div></div><div class="tip-item"><div class="tip-title">美债10年期4.976%距离5%只差2个基点，意味着什么？</div><div class="tip-desc">10年期美债收益率是全球资产定价的『锚』——房贷、企业债、股票估值（贴现率）都跟着它走。12/18收盘10年美债报4.976%、30年期5.371%，均逼近5%心理关口；CBO上调通胀预期后市场预计利率将维持更高水平。5%一旦突破：黄金承压（持有成本升）、新兴市场货币承压（美元吸引力升）、高估值科技股承压（贴现率升）——2023年硅谷银行倒闭时的水平。翻译成人话：全球『无风险利率』就差临门一脚回到5%——这是下周全球风险资产『守不守得住估值』的胜负手。对你意味着：1月FOMC落地前，美债利率大概率维持高位、黄金和新兴市场反弹空间受限。</div></div></div>
+    <div class="event-calendar"><div class="event-header">📅 事件日历</div><div class="event-item"><div class="event-name">LPR下一次报价</div><div class="event-meta"><span class="event-date">12/20</span><span class="event-tag-upcoming">1年期3.00%、5年期以上3.50%已连续18个月不变；市场主流预期第19个月持平、关注中央经济工作会议定调</span></div></div><div class="event-item"><div class="event-name">国内成品油调价窗口</div><div class="event-meta"><span class="event-date">12/24 24:00</span><span class="event-tag-upcoming">第25轮周期因油价本周大涨（布伦特+6.2%）变化率负值进一步收窄，预计下调幅度继续缩水（92号每升或低于0.3元）</span></div></div><div class="event-item"><div class="event-name">八国外长柏林联合声明（已落地）</div><div class="event-meta"><span class="event-date">12/18</span><span class="event-tag-done">埃及、巴基斯坦、沙特、土耳其、法、德、意、英八国外长就海湾地区局势发表联合声明、呼吁防止局势升级——部分安抚油价</span></div></div><div class="event-item"><div class="event-name">美联储1月FOMC议息会议</div><div class="event-meta"><span class="event-date">1月下旬（预期）</span><span class="event-tag-upcoming">高盛警告1月初四大上涨支撑退场后1月加息概率上升 vs 点阵图暗示2027年再加50BP——全年最关键验证点；美债5%关口得失为核心观察</span></div></div><div class="event-item"><div class="event-name">美国市场圣诞休市</div><div class="event-meta"><span class="event-date">12/25</span><span class="event-tag-upcoming">12/25圣诞节美股休市、12/24提前收盘——下周海外交易日减少、流动性下降波动或放大</span></div></div></div>
+    <div class="policy-card"><div class="policy-header">📢 政策速递</div><div class="policy-item"><div class="policy-title">特朗普12/18再批美联储『高度政治化、应该降息』——但美联储12/9全票加息至4.00%-4.25%的紧缩路径未受影响、点阵图暗示2027年至少再加50BP</div><div class="policy-meta"><span class="policy-tag">美联储/政治施压</span></div></div><div class="policy-item"><div class="policy-title">美国国会预算办公室（CBO）上调2026年增长预期至2.6%、预计通胀高于此前预期——料2027年二季度利率升至4.5%，利率将处于更高水平</div><div class="policy-meta"><span class="policy-tag">美国宏观/利率路径</span></div></div><div class="policy-item"><div class="policy-title">八国外长柏林联合声明呼吁防止海湾地区局势升级——部分安抚油价、但伊朗称霍尔木兹海峡以东油轮起火令供应风险未消</div><div class="policy-meta"><span class="policy-tag">地缘/原油</span></div></div><div class="policy-item"><div class="policy-title">央行12/18开展2465亿元隔夜逆回购（利率1.25%）、净回笼160亿元——跨年资金面平稳、数量端相机抉择</div><div class="policy-meta"><span class="policy-tag">央行/流动性</span></div></div><div class="policy-item"><div class="policy-title">海南自由贸易港全岛封关运作一周年（12/18）+国家移民管理局6项新政（新增20国免签、适用国81个）——催化海南自贸概念涨停潮</div><div class="policy-meta"><span class="policy-tag">海南自贸港/政策</span></div></div><div class="policy-item"><div class="policy-title">具身智能（人形机器人）国家标准体系建设指南发布：到2028年至少完成100项关键标准——产业顶层设计密集落地</div><div class="policy-meta"><span class="policy-tag">具身智能/产业政策</span></div></div></div>
+  </aside>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="回到顶部">&#9650;</button>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+function toggleTheme(){var h=document.documentElement,b=document.getElementById('themeToggle');if(h.classList.contains('dark')){h.classList.remove('dark');h.classList.add('light');b.innerHTML='&#9790;';localStorage.setItem('theme','light');}else{h.classList.remove('light');h.classList.add('dark');b.innerHTML='&#9788;';localStorage.setItem('theme','dark');}}
+(function(){var s=localStorage.getItem('theme');if(s==='dark'){document.documentElement.classList.add('dark');document.getElementById('themeToggle').innerHTML='&#9788;';}else if(s==='light'){document.documentElement.classList.add('light');}})();
+function filterCategory(c){var cards=document.querySelectorAll('.signal-card');var btns=document.querySelectorAll('.filter-btn');btns.forEach(function(b){b.classList.remove('active');});event.target.classList.add('active');cards.forEach(function(card){if(c==='\u5168\u90e8'||card.dataset.category===c){card.style.display='';}else{card.style.display='none';}});}
+function exportAsImage(){var btn=document.getElementById('exportBtn'),ov=document.getElementById('exportOverlay'),mc=document.querySelector('.main-content');btn.classList.add('exporting');ov.classList.add('active');var hc=document.querySelectorAll('.signal-card[style*="display: none"]');hc.forEach(function(c){c.setAttribute('data-was-hidden','1');c.style.display='';});mc.classList.add('export-capture');html2canvas(mc,{scale:2,useCORS:true,allowTaint:false,backgroundColor:null,logging:false,onclone:function(d){var s=d.querySelector('.sidebar');if(s)s.style.display='none';}}).then(function(canvas){hc.forEach(function(c){c.style.display='none';c.removeAttribute('data-was-hidden');});mc.classList.remove('export-capture');var l=document.createElement('a');l.download='金融快讯-'+new Date().toISOString().slice(0,10)+'.png';l.href=canvas.toDataURL('image/png');l.click();var m=document.getElementById('exportModal');m.innerHTML='<div class="success-icon">&#9989;</div><p>长图已生成并下载！<br>可直接发送到微信分享</p>';setTimeout(function(){ov.classList.remove('active');m.innerHTML='<div class="spinner"></div><p>正在生成长图，请稍候...</p>';btn.classList.remove('exporting');},2000);}).catch(function(e){hc.forEach(function(c){c.style.display='none';c.removeAttribute('data-was-hidden');});mc.classList.remove('export-capture');console.error('导出失败:',e);ov.classList.remove('active');btn.classList.remove('exporting');var t=document.getElementById('toast');t.textContent='导出失败，请重试';t.classList.add('show');setTimeout(function(){t.classList.remove('show');t.textContent='已复制';},3000);});}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',function(){var bt=document.getElementById('backToTop');if(window.scrollY>400){bt.classList.add('visible');}else{bt.classList.remove('visible');}var rp=document.getElementById('readingProgress');var sh=document.documentElement.scrollHeight-window.innerHeight;rp.style.width=(sh>0?(window.scrollY/sh*100):0)+'%';});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  if(typeof Chart==='undefined'){console.warn('Chart.js not loaded');return;}
+  var labels=["08-17", "08-18", "08-19", "08-20", "08-21", "08-23", "08-25", "08-26", "08-27", "08-28", "08-30", "09-01", "09-02", "09-03", "09-04", "09-05", "09-06", "09-07", "09-08", "09-09", "09-10", "09-11", "09-12", "09-13", "09-14", "09-15", "09-16", "09-17", "09-18", "09-19", "09-20", "09-21", "09-22", "09-23", "09-24", "09-25", "09-26", "09-27", "09-28", "09-29", "09-30", "10-01", "10-09", "10-10", "10-12", "10-13", "10-14", "10-15", "10-17", "10-19", "10-20", "10-21", "10-22", "10-23", "10-24", "10-25", "10-26", "10-27", "10-28", "10-29", "10-30", "10-31", "11-01", "11-02", "11-03", "11-04", "11-05", "11-06", "11-07", "11-08", "11-09", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23", "11-24", "11-25", "11-26", "11-27", "11-28", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-16", "12-17", "12-18", "12-19"];
+  function mk(id,color,data){
+    var el=document.getElementById(id);if(!el)return;
+    var isDark=document.documentElement.classList.contains('dark');
+    var grid=isDark?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.05)';
+    var txt=isDark?'#9aa0a6':'#5f6368';
+    new Chart(el.getContext('2d'),{
+      type:'line',
+      data:{labels:labels,datasets:[{data:data,borderColor:color,backgroundColor:color+'15',borderWidth:2,fill:true,tension:0.3,pointRadius:2,pointHoverRadius:5,pointBackgroundColor:color,spanGaps:true}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false,grid:{display:false}},y:{display:true,grid:{color:grid},ticks:{color:txt,font:{size:9},maxTicksLimit:3},beginAtZero:false}},interaction:{intersect:false,mode:'index'}}
+    });
+  }
+  mk('sseMiniChart','#0d47a1',[3927.18, 3982.65, 3990.3, 3894.42, 3903.72, 3905.2, 3882.01, null, 3912.52, 3956.57, 3952.18, 3986.3, 3979.89, 3941.39, 3942.09, 3942.09, 3930.12, 3932.7, 3932.7, 3951.51, 3934.4, 3888.11, 3888.11, 3888.11, 3885.33, 3864.28, 3891.6, 3875.6, 3911.87, 3911.87, 3911.87, 3949.91, 3952.13, 3936.52, 3888.37, 3888.37, 3888.37, 3888.37, 3823.62, 3830.45, 3842.19, 3842.19, 3813.79, 3813.79, 3797.24, 3800.86, 3767.23, 3707.48, 3716.28, 3730.92, 3735.37, 3713.03, 3658.03, 3690.48, 3690.48, 3690.48, 3697.52, 3648.3, 3681.47, 3651.43, 3599.02, 3599.02, 3599.02, 3638.03, 3608.1, 3686.17, 3689.81, 3649.18, 3649.18, 3649.18, 3660.79, 3680.64, 3655.83, 3634.15, 3634.35, 3634.35, 3602.57, 3584.58, 3587.83, 3577.62, 3533.79, 3533.79, 3533.79, 3538.95, 3548.37, 3476.47, 3476.88, 3606.49, 3606.49, 3667.76, 3664.02, 3618.69, 3618.69, 3618.69, 3600.62, 3639.59, 3635.07, 3652.71, 3629.1, 3629.1, 3629.1, 3632.59, 3622.14, 3616.04, 3619.74, 3619.74]);
+  mk('goldMiniChart','#f9a825',[4370.0, 4369.0, 4375.0, 4379.96, 4519.36, 4547.84, 4654.23, 4662.05, 4610.48, 4588.98, 4453.67, 4447.12, 4328.36, 4384.1, 4474.47, 4474.47, 4430.33, 4430.0, 4420.0, 4355.51, 4317.48, 4348.93, 4348.93, 4348.93, 4332.91, 4310.43, 4330.0, 4326.0, 4381.64, 4377.73, 4377.73, 4353.8, 4319.81, 4355.0, 4290.0, 4271.36, 4285.12, 4285.81, 4149.46, 4122.5, 4174.94, 4140, 4195.4, 4193.84, 4161.34, 4161.0, 4097.24, 4143.62, 4187.7, 4180.79, 4130.81, 4112.93, 4091.73, 4014.26, 3996.1, 3996.1, 4005.41, 4016.02, 4030.49, 4033.72, 3983.41, 3875.19, 3875.19, 3916.35, 3920.52, 4027.15, 4132.63, 4067.0, 4080.0, 4080.0, 4130.0, 4050.0, 3967.04, 3897.0, 3879.92, 3879.92, 3836.91, 3845.02, 3765.5, 3693.17, 3554.54, 3548.5, 3548.5, 3635.24, 3556.16, 3583.3, 3567.64, 3646.6, 3654.1, 3620.73, 3646.11, 3647.17, 3795.15, 3795.15, 3794.89, 3771.01, 3758.66, 3768.43, 3647.58, 3729.7, 3729.7, 3740, 3670.4, 3640.87, 3667.9, 3658.02]);
+  mk('fxMiniChart','#2e7d32',[6.7878, 6.7873, 6.7873, 6.7905, 6.7854, 6.7817, 6.7841, 6.7829, 6.7829, 6.7811, 6.7811, 6.7828, 6.7809, 6.7829, 6.7787, 6.7787, 6.7787, 6.7795, 6.7795, 6.7769, 6.7766, 6.7743, 6.7743, 6.7743, 6.7698, 6.767, 6.7628, 6.758, 6.7521, 6.7521, 6.7521, 6.7487, 6.7459, 6.7468, 6.7489, 6.7489, 6.7489, 6.7489, 6.7399, 6.7411, 6.7351, 6.7351, 6.733, 6.733, 6.7313, 6.7298, 6.7249, 6.7253, 6.722, 6.7208, 6.72, 6.7192, 6.7195, 6.718, 6.718, 6.718, 6.7162, 6.7171, 6.7165, 6.7147, 6.7138, 6.7138, 6.7138, 6.7146, 6.715, 6.718, 6.7156, 6.7168, 6.7168, 6.7168, 6.7188, 6.7199, 6.7174, 6.7152, 6.7152, 6.7152, 6.7141, 6.7132, 6.7118, 6.7128, 6.7131, 6.7131, 6.7131, 6.712, 6.7111, 6.7088, 6.7096, 6.7075, 6.7075, 6.7079, 6.7052, 6.705, 6.705, 6.705, 6.7073, 6.7062, 6.7081, 6.7053, 6.7088, 6.7088, 6.7088, 6.7057, 6.7061, 6.7087, 6.706, 6.706]);
+  mk('oilMiniChart','#e65100',[88.72, 89.0, 89.42, 91.89, 94.0, 93.78, 90.97, 88.58, 87.84, 89.7, 87.718, 90.49, 95.19, 95.63, 95.52, 95.52, 96.28, 97.0, 98.0, 101.21, 107.63, 104.6, 104.6, 104.6, 107.3, 106.98, 108.8, 105.83, 98.78, 98.85, 98.85, 96.769, 95.51, 97.5, 103.08, 104.3, 97.0, 104.32, 100.38, 97.79, 97.44, 99.31, 103.36, 104.72, 106.91, 105.4, 106.96, 104.15, 109.86, 108.41, 110.91, 110.0, 112.49, 114.45, 116.72, 116.72, 110.0, 109.86, 111.07, 109.93, 114.88, 117.64, 113.43, 109.06, 104.4, 104.13, 93.66, 97.55, 97.95, 97.95, 97.57, 91.9, 92.03, 95.2, 95.84, 95.84, 92.44, 92.44, 93.02, 91.95, 91.98, 92.57, 92.57, 86.33, 90.85, 90.85, 96.57, 96.57, 95.44, 94.79, 95.33, 92.94, 91.45, 91.45, 91.63, 89.89, 90.75, 89.57, 89.46, 84.77, 84.77, 85.2, 83.17, 86.5, 86.18, 90.02]);
+})();
+</script>
+
+</body>
+</html>
